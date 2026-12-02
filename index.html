@@ -1069,6 +1069,33 @@
       outline-offset: -2px;
     }
 
+    /* ── Map attribution (required by CARTO / OSM terms — keep legible) ── */
+    #service-area-map-card .leaflet-control-attribution {
+      background: rgba(7,24,48,0.82);
+      color: rgba(255,255,255,0.85);
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      line-height: 1.4;
+      padding: 3px 8px;
+      border-top-left-radius: 6px;
+    }
+    #service-area-map-card .leaflet-control-attribution a {
+      color: #F5C518;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    #service-area-map-card .leaflet-control-attribution a:hover {
+      text-decoration: underline;
+    }
+    #service-area-map-card .leaflet-control-attribution a:focus-visible {
+      outline: 1px solid #F5C518;
+      outline-offset: 1px;
+      border-radius: 2px;
+    }
+    #service-area-map-card .leaflet-control-attribution a:active {
+      opacity: 0.7;
+    }
+
     /* ── Product Lightbox ── */
     #product-lightbox {
       position: fixed;
@@ -2580,7 +2607,7 @@
       minZoom: 8,
       maxZoom: 12,
       zoomControl: false,
-      attributionControl: false,
+      attributionControl: true,
       scrollWheelZoom: true,
       dragging: isDesktop,
       touchZoom: isDesktop,
@@ -2598,9 +2625,19 @@
 
     L.control.zoom({ position: 'topright' }).addTo(map);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      maxZoom: 12
+    /* CARTO Basemaps keys (dashboard.basemaps.carto.com). Each key is Referer-restricted:
+       production key → www.omegaservicesinc.com + omega-cleaning-services-inc-website.vercel.app
+       local dev key  → localhost + 127.0.0.1 */
+    var host = window.location.hostname;
+    var CARTO_KEY = (host === 'localhost' || host === '127.0.0.1')
+      ? 'cb1_5jkc_2_10c60a9d00a94e65314a2ea2'
+      : 'cb1_5jkc_1_178871300f630cfaadebc5b3';
+
+    L.tileLayer('https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png?key=' + CARTO_KEY, {
+      maxZoom: 12,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, &copy; <a href="https://carto.com/attribution/" target="_blank" rel="noopener">CARTO</a>'
     }).addTo(map);
+    map.attributionControl.setPrefix(false);
 
     // Cool blue-gray tint over the light tiles
     L.rectangle([[-90, -180], [90, 180]], {
