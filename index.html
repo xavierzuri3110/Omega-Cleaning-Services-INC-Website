@@ -749,6 +749,10 @@
 
       /* Stats bar: 2×2 grid, remove side borders */
       .stat-item { border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      /* Stats bar: 3 even rows of 2; keep "EST. 2021" on one line */
+      .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .stat-item { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+      .stat-est { font-size: 1.875rem !important; }
 
       /* Services grid: single column */
       #services > div > div:last-child {
@@ -848,6 +852,17 @@
     /* ── Narrow Android (≤430px): push overlay content higher so bottom hairline clears pills ── */
     @media (max-width: 430px) {
       .area-map-overlay { padding-bottom: 8rem !important; }
+    }
+
+    /* ── Stats bar: 6 items ── */
+    @media (min-width: 768px) and (max-width: 1279px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr) !important; }
+      .stats-grid > .stat-item:nth-child(3n) { border-right: none !important; }
+      .stats-grid > .stat-item:nth-child(-n+3) { border-bottom: 1px solid rgba(255,255,255,0.1); }
+    }
+    @media (min-width: 1280px) {
+      .stats-grid { grid-template-columns: repeat(6, 1fr) !important; }
+      .stats-grid > .stat-item { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
     }
 
     /* ── Photos grid ── */
@@ -1355,7 +1370,7 @@
 ════════════════════════════════════ -->
 <div style="background:linear-gradient(135deg,#0C3D7A 0%,#1259B0 100%);border-top:1px solid rgba(245,197,24,0.2);border-bottom:1px solid rgba(245,197,24,0.2);">
   <div style="max-width:1200px;margin:0 auto;padding:0 1.5rem;">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;">
+    <div class="stats-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;">
       <div class="stat-item stat-animated" style="padding:2rem 1.5rem;text-align:center;border-right:1px solid rgba(255,255,255,0.1);">
         <div class="font-display" style="font-size:2.25rem;font-weight:900;color:#F5C518;letter-spacing:-0.03em;">100%</div>
         <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,240,254,0.6);margin-top:0.25rem;">Quality Assured</div>
@@ -1372,9 +1387,13 @@
         <div class="font-display" style="font-size:2.25rem;font-weight:900;color:#F5C518;letter-spacing:-0.03em;">L&amp;I</div>
         <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,240,254,0.6);margin-top:0.25rem;">Licensed &amp; Insured</div>
       </div>
-      <div class="stat-item stat-animated" style="padding:2rem 1.5rem;text-align:center;">
+      <div class="stat-item stat-animated" style="padding:2rem 1.5rem;text-align:center;border-right:1px solid rgba(255,255,255,0.1);">
         <div class="font-display" style="font-size:2.25rem;font-weight:900;color:#F5C518;letter-spacing:-0.03em;">6+</div>
         <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,240,254,0.6);margin-top:0.25rem;">Service Types</div>
+      </div>
+      <div class="stat-item stat-animated" style="padding:2rem 1.5rem;text-align:center;">
+        <div class="font-display stat-est" style="font-size:2.25rem;font-weight:900;color:#F5C518;letter-spacing:-0.03em;white-space:nowrap;">EST. 2021</div>
+        <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,240,254,0.6);margin-top:0.25rem;">Established</div>
       </div>
     </div>
   </div>
