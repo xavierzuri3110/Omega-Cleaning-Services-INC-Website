@@ -856,6 +856,13 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
     }
+    /* Desktop: 3 per row (6-track grid) with the last 2 photos centered */
+    @media (min-width: 1024px) {
+      .photos-grid { grid-template-columns: repeat(6, 1fr); }
+      .photos-grid > div { grid-column: span 2; }
+      .photos-grid > div:nth-child(7) { grid-column: 2 / span 2; }
+      .photos-grid > div:nth-child(8) { grid-column: 4 / span 2; }
+    }
     .photo-frame {
       aspect-ratio: 1 / 1;
       overflow: hidden;
@@ -1479,55 +1486,7 @@
     <!-- Grid -->
     <div class="photos-grid">
 
-      <!-- 1: Van -->
-      <div class="reveal">
-        <div class="photo-frame">
-          <img src="assets/WhatsApp Image 2026-05-17 at 16.35.01.jpeg" alt="Our branded fleet" class="photo-img" />
-        </div>
-        <p class="photo-caption">Our branded fleet: Ready to bring top-tier cleaning services to you.</p>
-      </div>
-
-      <!-- 2: Front desk -->
-      <div class="reveal">
-        <div class="photo-frame">
-          <img src="assets/WhatsApp Image (6)2026-05-17 at 16.35.02.jpeg" alt="Staff cleaning front desk" class="photo-img" />
-        </div>
-        <p class="photo-caption">Detailed commercial office cleaning for a spotless, professional workspace.</p>
-      </div>
-
-      <!-- 3: Medical chair -->
-      <div class="reveal">
-        <div class="photo-frame">
-          <img src="assets/WhatsApp Image (5)2026-05-17 at 16.35.02.jpeg" alt="Staff cleaning medical chair" class="photo-img" />
-        </div>
-        <p class="photo-caption">Thorough medical office cleaning for a safe, sanitized environment.</p>
-      </div>
-
-      <!-- 4: Classroom -->
-      <div class="reveal">
-        <div class="photo-frame">
-          <img src="assets/WhatsApp Image (3) 2026-05-17 at 16.35.01.jpeg" alt="Staff cleaning classroom" class="photo-img" />
-        </div>
-        <p class="photo-caption">Safe and thorough cleaning for a bright classroom.</p>
-      </div>
-
-      <!-- 5: Barrel -->
-      <div class="reveal">
-        <div class="photo-frame">
-          <img src="assets/WhatsApp Image (2) 2026-05-17 at 16.35.01 .jpeg" alt="Staff pushing barrel" class="photo-img" />
-        </div>
-        <p class="photo-caption">Industrial exterior cleaning—tackling every corner for a spotless finish.</p>
-      </div>
-
-      <!-- 6: Scissor lift -->
-      <div class="reveal">
-        <div class="photo-frame" style="aspect-ratio:3/4;">
-          <img src="assets/WhatsApp Image (9)2026-05-17 at 16.35.02.jpeg" alt="Boss with scissor lift" class="photo-img" style="object-position:center 55%;" />
-        </div>
-        <p class="photo-caption">Ready for any height—precision cleaning at every level.</p>
-      </div>
-
-      <!-- 7: Cleaning cart -->
+      <!-- 1: Cleaning cart / commercial office -->
       <div class="reveal">
         <div class="photo-frame">
           <img src="assets/WhatsApp Image (4) 2026-05-17 at 16.35.02.jpeg" alt="Staff pushing cleaning cart" class="photo-img" style="object-position: top;" />
@@ -1535,20 +1494,60 @@
         <p class="photo-caption">Fully equipped and ready—attention to every detail in every office.</p>
       </div>
 
-      <!-- 8: Restroom -->
-      <div class="reveal">
-        <div class="photo-frame">
-          <img src="assets/WhatsApp Image (10)2026-05-17 at 16.35.02.jpeg" alt="Staff cleaning restroom" class="photo-img" />
-        </div>
-        <p class="photo-caption">Spotless restroom surfaces—we leave every detail gleaming.</p>
-      </div>
-
-      <!-- 9: Dumpster / large-scale projects -->
+      <!-- 2: Dumpster / debris removal -->
       <div class="reveal">
         <div class="photo-frame">
           <img src="assets/photo-dumpster-equipped.jpg" alt="Omega staff member standing beside a large roll-off dumpster" class="photo-img" style="object-position:center 70%;" />
         </div>
         <p class="photo-caption">Equipped to handle projects of every scale.</p>
+      </div>
+
+      <!-- 3: Floor machine / commercial flooring -->
+      <div class="reveal">
+        <div class="photo-frame">
+          <img src="assets/Uncle_with_floor_machine .jpg" alt="Omega staff member polishing a commercial hallway floor with a floor machine" class="photo-img" style="object-position:center 60%;" />
+        </div>
+        <p class="photo-caption">Floors that shine again.</p>
+      </div>
+
+      <!-- 4: Event cleanup -->
+      <div class="reveal">
+        <div class="photo-frame">
+          <img src="assets/WhatsApp Image 2026-12-08 at 11.07.01 (1).jpeg" alt="Omega staff member moving stacked banquet chairs with a hand truck after an event" class="photo-img" style="object-position:45% center;" />
+        </div>
+        <p class="photo-caption">From setup to cleanup—every detail handled with care.</p>
+      </div>
+
+      <!-- 5: Floor scraping / large-scale cleanups -->
+      <div class="reveal">
+        <div class="photo-frame">
+          <img src="assets/Unlce_scraping_floor.jpg" alt="Omega staff member scraping a subfloor during a large-scale cleanup" class="photo-img" />
+        </div>
+        <p class="photo-caption">No job too big, no detail too small.</p>
+      </div>
+
+      <!-- 6: Guest reception -->
+      <div class="reveal">
+        <div class="photo-frame">
+          <img src="assets/WhatsApp Image 2026-12-08 at 11.07.01.jpeg" alt="Smiling receptionist welcoming guests at a front desk" class="photo-img" style="object-position:center center;" />
+        </div>
+        <p class="photo-caption">A warm welcome and professional service from the moment you arrive.</p>
+      </div>
+
+      <!-- 7: Medical chair -->
+      <div class="reveal">
+        <div class="photo-frame">
+          <img src="assets/WhatsApp Image (5)2026-05-17 at 16.35.02.jpeg" alt="Staff cleaning medical chair" class="photo-img" />
+        </div>
+        <p class="photo-caption">Thorough medical office cleaning for a safe, sanitized environment.</p>
+      </div>
+
+      <!-- 8: Scissor lift -->
+      <div class="reveal">
+        <div class="photo-frame" style="aspect-ratio:3/4;">
+          <img src="assets/WhatsApp Image (9)2026-05-17 at 16.35.02.jpeg" alt="Boss with scissor lift" class="photo-img" style="object-position:center 55%;" />
+        </div>
+        <p class="photo-caption">Ready for any height—precision cleaning at every level.</p>
       </div>
 
     </div><!-- /photos-grid -->
