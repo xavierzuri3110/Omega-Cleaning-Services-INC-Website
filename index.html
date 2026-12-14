@@ -855,6 +855,7 @@
     }
 
     /* ── Stats bar: 6 items ── */
+    .stat-est-prefix { font-size: 27px; }
     @media (min-width: 768px) and (max-width: 1279px) {
       .stats-grid { grid-template-columns: repeat(3, 1fr) !important; }
       .stats-grid > .stat-item:nth-child(3n) { border-right: none !important; }
@@ -862,6 +863,7 @@
     }
     @media (min-width: 1280px) {
       .stats-grid { grid-template-columns: repeat(6, 1fr) !important; }
+      .stat-est-prefix { font-size: 32px; }
       .stats-grid > .stat-item { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
     }
 
@@ -1392,7 +1394,7 @@
         <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,240,254,0.6);margin-top:0.25rem;">Service Types</div>
       </div>
       <div class="stat-item stat-animated" style="padding:2rem 1.5rem;text-align:center;">
-        <div class="font-display stat-est" style="font-size:2.25rem;font-weight:900;color:#F5C518;letter-spacing:-0.03em;white-space:nowrap;"><span style="font-size:0.8em;">EST.</span> 2021</div>
+        <div class="font-display stat-est" style="font-size:2.25rem;font-weight:900;color:#F5C518;letter-spacing:-0.03em;white-space:nowrap;"><span class="stat-est-prefix">EST.</span> 2021</div>
         <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,240,254,0.6);margin-top:0.25rem;">Established</div>
       </div>
     </div>
